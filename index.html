@@ -1,11 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#18432f">
-  <title>Chocotone Artesanal | Natal</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#18432f" name="theme-color"/>
+<title>Fratelli Bonfadini | Panetones e Chocotones Artesanais</title>
+<meta content="Conheça os sabores artesanais da Fratelli Bonfadini e faça sua encomenda de Natal pelo WhatsApp." name="description"/>
+<style>
     :root {
       --green: #18432f;
       --green-2: #22573d;
@@ -321,8 +323,7 @@
       overflow: hidden;
       position: relative;
     }
-    .product-image::after {
-      content: "🎄 Natal Especial";
+    .product-image .product-label {
       position: absolute;
       top: 18px; right: 18px;
       padding: 9px 14px;
@@ -418,8 +419,7 @@
       overflow: hidden;
       position: relative;
     }
-    .story-photo::after {
-      content: "🎁 Feito com carinho";
+    .story-photo .story-label {
       position: absolute;
       left: 18px; bottom: 18px;
       padding: 9px 14px;
@@ -488,8 +488,7 @@
       text-align: center;
       position: relative;
     }
-    footer::before {
-      content: "🎄  ✦  🎁  ✦  🎄";
+    footer .footer-icons {
       display: block;
       margin-bottom: 10px;
       letter-spacing: .45em;
@@ -539,138 +538,252 @@
     .story-photo { min-height: 0; }
     .story-photo img { min-height: 0; height: auto; width: 100%; object-fit: contain; }
     @media (max-width: 900px) { .story-photo, .story-photo img { min-height: 0; } }
-  </style>
+  
+    /* Fratelli Bonfadini — catálogo responsivo */
+    [hidden] { display: none !important; }
+    section[id] { scroll-margin-top: 120px; }
+    header { justify-content: space-between; gap: 24px; padding: 12px max(4%, calc((100vw - 1440px)/2)); }
+    .brand-lockup { display:flex; align-items:center; gap:13px; text-decoration:none; color:var(--green); flex-shrink:0; }
+    .brand-lockup img { width:66px; height:66px; object-fit:cover; border-radius:50%; }
+    .brand-lockup strong { display:block; font-size:25px; line-height:1.15; font-weight:600; }
+    .brand-lockup small { display:block; margin-top:4px; font:10px Arial,sans-serif; letter-spacing:.055em; text-transform:uppercase; color:var(--red); }
+    header nav { gap:20px; }
+    .header-cta { padding:12px 18px; flex-shrink:0; background:var(--red); border-color:var(--red); }
+    .hero { grid-template-columns: 1.1fr .9fr; min-height: 0; max-width: 1600px; margin:0 auto; }
+    .hero-copy { padding:64px 5% 75px 10%; }
+    .hero-copy h1 { font-size:clamp(46px,4.5vw,76px); max-width:750px; }
+    .hero-photo { padding:28px 9% 48px 4%; }
+    .hero-photo .photo-frame { max-width:440px; padding:10px; }
+    .hero-photo img { min-height:0; max-height:480px; aspect-ratio: 4/5; object-fit:cover; object-position:center 61%; }
+    .hero-photo .card-a, .hero-photo .card-b { padding:9px 16px; }
+    .ornament-strip { max-width:1320px; padding:0 5%; margin-top:-24px; }
+    .catalog { background:#fcf7f0; }
+    .flavor-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:1180px; margin:0 auto 24px; }
+    .flavor-tab { display:flex; gap:9px; justify-content:center; align-items:center; padding:18px 12px; background:white; color:var(--green); border:1px solid #dfd1c2; border-radius:15px; font:700 14px/1.3 Arial,sans-serif; cursor:pointer; transition:background .18s, color .18s, border-color .18s; }
+    .flavor-tab span {font-size:19px;}
+    .flavor-tab[aria-selected="true"] {background:var(--green); color:#fff; border-color:var(--green); box-shadow:0 6px 20px #18432f22;}
+    .flavor-tab:hover:not([aria-selected="true"]) {background:#f2e7d9;}
+    .flavor-tab:focus-visible, a:focus-visible {outline:3px solid #b88632;outline-offset:4px;}
+    .flavor-panels {max-width:1180px;margin:auto;}
+    .flavor-panel {display:grid; grid-template-columns:1.05fr 1fr; border-radius:28px; overflow:hidden; background:#fff; border:1px solid #e9dbcd; box-shadow:var(--shadow); align-items:stretch;}
+    .flavor-media {position:relative; min-height:420px; background:#e9dece; overflow:hidden;}
+    .flavor-media img {position:absolute; width:100%; height:100%; object-fit:cover;object-position:center 65%;}
+    .flavor-placeholder {min-height:420px; height:100%;display:flex; flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#fff8e9,#e5d6c0);color:var(--green);}
+    .flavor-placeholder span {font-size:62px;}.flavor-placeholder strong {font-size:25px;}.flavor-placeholder small{font:13px Arial,sans-serif;color:var(--muted);}
+    .flavor-info {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:44px;}
+    .flavor-info h3 {font-weight:500;color:var(--green);font-size:clamp(30px,3.2vw,46px);line-height:1.1;margin:12px 0;}
+    .flavor-info p {font-size:17px;color:var(--muted);margin:0 0 18px;}
+    .flavor-facts {display:flex; flex-direction:column;gap:7px;font:14px Arial,sans-serif;color:var(--green);margin-bottom:14px;}
+    .consult-price {font:700 17px Arial,sans-serif;color:var(--green);padding:15px 0;}
+    .order-btn {margin-top:18px; background:var(--red);border-color:var(--red);}
+    @media(min-width:1250px){ .section {padding-left:max(6%,calc((100vw - 1320px)/2));padding-right:max(6%,calc((100vw - 1320px)/2));} .story-wrap,.feature-grid{max-width:1180px;} }
+    @media(max-width:1100px){ header {flex-wrap:wrap; justify-content:center;gap:12px;} header nav{gap:14px;} .header-cta{display:none;} }
+    @media(max-width:900px){ .hero{grid-template-columns:1fr;} .hero-copy{padding:48px 7% 20px;} .hero-photo{padding:18px 7% 54px;} .hero-copy h1{font-size:clamp(37px,7vw,56px);} .flavor-tabs{grid-template-columns:repeat(2,minmax(0,1fr));} .flavor-panel{grid-template-columns:1fr;} .flavor-media,.flavor-placeholder{min-height:340px;} .flavor-media img{object-position:center 65%;} .flavor-info{padding:26px;} }
+    @media(max-width:560px){ header{padding:10px 4%;} .brand-lockup img{width:50px;height:50px;} .brand-lockup strong{font-size:23px;} header nav{gap:10px 14px;} nav a{font-size:10px;} .flavor-tab{font-size:12px;padding:14px 8px;gap:5px;} .flavor-tab span{font-size:16px;} .flavor-media,.flavor-placeholder{min-height:290px;} .order-btn{width:100%;text-align:center;} .hero-photo .photo-frame{width:100%;} }
+
+  .photo-reference{position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,.94);color:#18432f;font:12px Arial,sans-serif;padding:7px 10px;border-radius:8px;z-index:2;}
+  
+/* Cardápio fixo: uma foto, todos os sabores visíveis. */
+.menu-panel .flavor-media { min-height: 440px; }
+.menu-panel .menu-info { padding: clamp(22px, 4vw, 48px); justify-content:center; align-items:stretch; min-width:0; }
+.flavor-menu { list-style:none; padding:0; margin:14px 0 24px; width:100%; }
+.flavor-menu li { display:flex; align-items:baseline; justify-content:space-between; gap:18px; padding:16px 0; border-bottom:1px solid #ebdfd0; color:var(--green); font-size:clamp(17px,1.7vw,23px); line-height:1.3; }
+.flavor-menu li:first-child { border-top:1px solid #ebdfd0; }
+.flavor-menu li strong { white-space:nowrap; font:700 clamp(16px,1.4vw,20px) Arial,sans-serif; color:var(--red); font-variant-numeric:tabular-nums; }
+.menu-info .order-btn { align-self:flex-start; }
+@media(max-width:900px){ .menu-panel .flavor-media { min-height:0; aspect-ratio: 4/3; } }
+@media(max-width:560px){ .flavor-menu li { gap:10px; font-size:16px; padding:14px 0; } .flavor-menu li strong {font-size:15px;} .menu-info .order-btn{align-self:stretch;} .menu-panel .flavor-media {aspect-ratio:4/5;} }
+
+/* Destaque dos sabores e preços em preto */
+.flavor-menu { display:grid; gap:12px; margin:22px 0 26px; }
+.flavor-menu li, .flavor-menu li:first-child { border:1px solid #e7dacb; border-left:4px solid var(--green); border-radius:12px; background:#fbf7ef; padding:17px 15px; align-items:center; gap:12px; }
+.flavor-menu li span { font-weight:700; font-size:clamp(21px,2vw,28px); color:var(--green); line-height:1.2; min-width:0; }
+.flavor-menu li strong { color:#000; font-size:clamp(19px,1.7vw,24px); font-weight:700; flex-shrink:0; }
+@media(max-width:560px){ .flavor-menu li { padding:14px 10px; gap:10px; } .flavor-menu li span { font-size:19px; } .flavor-menu li strong { font-size:17px; } }
+
+
+/* Comparativo transparente de ingredientes */
+.comparison { background:linear-gradient(180deg,#fcf7f0,#f5ebdf); }
+.comparison-intro {max-width:850px;margin:0 auto 32px;text-align:center;color:var(--muted);font-size:17px;}
+.comparison-intro p {margin:0 0 14px;}
+.comparison-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1180px;margin:0 auto;align-items:stretch;}
+.ingredient-card {background:#fff;border:1px solid #e9dbcd;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+.ingredient-head {padding:25px 28px;background:var(--red-2);color:#fff;}
+.ingredient-card.artisanal .ingredient-head {background:var(--green);}
+.ingredient-head small {font:700 11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#fff;opacity:.87;}
+.ingredient-head h3 {font-size:clamp(25px,2.6vw,36px);line-height:1.15;font-weight:500;margin:6px 0 0;color:white;}
+.ingredient-body {padding:25px 28px;display:flex;flex-direction:column;flex:1;}
+.ingredient-list {list-style:none;margin:0;padding:0;color:var(--ink);font-size:16px;}
+.ingredient-list li {position:relative;padding:8px 0 8px 19px;border-bottom:1px solid #f0e7dc;line-height:1.45;}
+.ingredient-list li::before {content:'•';position:absolute;left:2px;color:var(--red-2);font-weight:bold;}
+.artisanal .ingredient-list li::before {color:var(--green);}
+.ingredient-detail {margin:18px 0 0;color:var(--muted);font:14px/1.65 Arial,sans-serif;}
+.artisan-highlight {margin-top:20px;padding:19px;border:1px solid #e4d7c5;border-radius:15px;background:var(--cream);color:var(--green);}
+.artisan-highlight strong {display:block;font-size:20px;line-height:1.25;margin-bottom:5px;}
+.artisan-highlight p {margin:0;font-size:15px;}
+.comparison-note {max-width:1180px;margin:20px auto 0;font:13px/1.7 Arial,sans-serif;color:var(--muted);}
+.comparison-closing {max-width:850px;margin:34px auto 0;text-align:center;font-size:clamp(22px,2.5vw,30px);color:var(--green);line-height:1.3;}
+.comparison-closing .eyebrow {display:block;margin:0 0 10px;}
+.feature-comparison-link {text-align:center;margin-top:28px;position:relative;z-index:1;}
+.feature-comparison-link .btn {background:#fff;color:var(--green);border-color:#fff;}
+@media(max-width:1200px){header{flex-wrap:wrap;justify-content:center;gap:12px;}header nav{gap:14px;}.header-cta{display:none;}}
+@media(max-width:760px){.comparison-grid{grid-template-columns:1fr;gap:18px;}.ingredient-head,.ingredient-body{padding:20px;}.comparison-intro{font-size:16px;text-align:left;}.ingredient-list{font-size:15px;}section[id]{scroll-margin-top:160px;}}
+
+/* Lucide: SVGs locais, sem dependências externas. */
+.lucide { width:1.15em;height:1.15em;display:inline-block;vertical-align:-.17em;flex-shrink:0; }
+.topbar .lucide { margin-right:5px;vertical-align:-.2em; }
+.badge .lucide { width:17px;height:17px; }
+.floating-card .lucide,.story-label .lucide { margin-right:5px; }
+.ornament-box .icon { display:flex;justify-content:center;color:var(--green); }
+.ornament-box .icon .lucide { width:32px;height:32px; }
+.feature .symbol .lucide { width:35px;height:35px;color:#e9d5ad; }
+.divider .lucide { width:21px;height:21px;color:var(--green); }
+.divider .lucide-sparkle { width:13px;height:13px;color:#b88a43; }
+.features .divider .lucide { color:#ead5ad; }
+.story-point { display:flex;align-items:center;gap:8px; }
+.story-point .lucide,.contact-pill .lucide { width:18px;height:18px; }
+.contact-pill { display:inline-flex;align-items:center;gap:7px; }
+.footer-icons { display:flex !important;justify-content:center;align-items:center;gap:13px;letter-spacing:normal!important; }
+.footer-icons .lucide { width:22px;height:22px;color:#f1dfb6; }
+.footer-icons .lucide-sparkle { width:13px;height:13px; }
+
+</style>
+  <link rel="icon" type="image/png" sizes="128x128" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
 </head>
 <body>
-  <div class="topbar">🎄 Encomendas de Natal abertas · Entrega diretamente na sua residência</div>
+<div class="topbar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg> Encomendas de Natal abertas · Entrega diretamente na sua residência</div>
+<header>
+<a aria-label="Fratelli Bonfadini, início" class="brand-lockup" href="#inicio"><img alt="Logomarca Fratelli Bonfadini" src="logo-fratelli.jpg"/><span><strong>Fratelli Bonfadini</strong><small>Panetones e chocotones artesanais</small></span></a>
+<nav aria-label="Menu principal">
+<a href="#produto">Nossos sabores</a>
+<a href="#diferenciais">Diferenciais</a><a href="#ingredientes">Ingredientes</a>
+<a href="#historia">Nossa história</a>
+<a href="#encomendas">Encomendar</a>
+</nav>
+<a class="btn header-cta" href="#encomendas">Encomendar</a>
+</header>
+<main>
+<section class="hero" id="inicio">
+<div class="hero-copy">
+<span class="eyebrow">Um sabor especial para o seu Natal</span>
+<h1>A arte de transformar ingredientes em boas memórias.</h1>
+<p>Panetones e chocotones preparados com longa fermentação, ingredientes de excelente procedência e todo o cuidado com a higiene, para tornar esse momento ainda mais gostoso e especial.</p>
+<div class="hero-badges">
+<span class="badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg> tradição natalina</span>
+<span class="badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cookie" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></svg> sabor artesanal</span>
+<span class="badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> entrega em casa</span>
+</div>
+<div class="actions">
+<a class="btn" href="#produto">Conhecer os sabores</a>
+<a class="btn secondary" href="#encomendas">Fazer encomenda</a>
+</div>
+<div class="mini-note">Perfeito para a ceia, para compartilhar com a família ou para presentear alguém especial.</div>
+</div>
+<div class="hero-photo">
+<div class="floating-card card-a"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Ótima opção para presentear</div>
+<div class="photo-frame">
+<img alt="Foto principal do chocotone artesanal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="foto-principal.jpg"/>
+<div class="photo-hint">ADICIONE SUA FOTO PRINCIPAL AQUI<br/><br/>Use o nome <b>foto-principal.jpg</b> na mesma pasta do site.</div>
+</div>
+<div class="floating-card card-b"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> Qualidade, tradição e sabor</div>
+</div>
+</section>
+<section aria-label="Destaques do produto" class="ornament-strip">
+<div class="ornament-box"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg></span><strong>Clássico do Natal</strong><span>Os sabores que não podem faltar nas celebrações em família.</span></div>
+<div class="ornament-box"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hourglass" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></span><strong>Longa fermentação</strong><span>Processo superior a quatro horas para uma massa mais especial.</span></div>
+<div class="ornament-box"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.68-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Feito com cuidado</strong><span>Preparado com atenção à higiene em todas as etapas.</span></div>
+<div class="ornament-box"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg></span><strong>Entrega em casa</strong><span>Você encomenda e recebe diretamente na sua residência.</span></div>
+</section>
+<section class="section catalog" id="produto">
+<div class="section-title"><span class="eyebrow">Escolha seu favorito</span><h2>Nossos sabores</h2><div class="divider"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg></div><p>Quatro sabores artesanais para compartilhar e presentear neste Natal.</p></div>
+<div class="flavor-panels"><article class="flavor-panel menu-panel"><div class="flavor-media"><img alt="Chocotone da Fratelli Bonfadini, imagem de referência do catálogo" loading="lazy" src="chocotone-1.jpg"/><span class="photo-reference">Imagem de referência: chocotone da casa</span></div><div class="flavor-info menu-info"><span class="eyebrow">Feito artesanalmente</span><h3>Sabores e preços</h3><ul class="flavor-menu"><li><span>Chocotone</span><strong>R$ 24,90</strong></li><li><span>Panetone comum</span><strong>R$ 24,90</strong></li><li><span>Panetone com uvas passas</span><strong>R$ 24,90</strong></li><li><span>Panetone de goiabada</span><strong>R$ 28,90</strong></li></ul><div class="flavor-facts"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> Fermentação superior a 4 horas</span><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> Preparo artesanal</span></div><div class="small">Chocotone: cerca de 250 g</div><a class="btn order-btn" href="#encomendas">Fazer encomenda</a></div></article></div></section>
+<section class="section features" id="diferenciais">
+<div class="section-title">
+<span class="eyebrow" style="color:#f2c0c0">Nosso cuidado</span>
+<h2>Pequenos detalhes que fazem a diferença</h2>
+<div class="divider"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true" focusable="false"><path d="m9.937 15.5 2.063 6.5 2.063-6.5a2 2 0 0 1 1.437-1.437L22 12l-6.5-2.063A2 2 0 0 1 14.063 8.5L12 2 9.937 8.5A2 2 0 0 1 8.5 9.937L2 12l6.5 2.063A2 2 0 0 1 9.937 15.5Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true" focusable="false"><path d="m9.937 15.5 2.063 6.5 2.063-6.5a2 2 0 0 1 1.437-1.437L22 12l-6.5-2.063A2 2 0 0 1 14.063 8.5L12 2 9.937 8.5A2 2 0 0 1 8.5 9.937L2 12l6.5 2.063A2 2 0 0 1 9.937 15.5Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></svg></div>
+<p>Nosso objetivo é entregar um produto saboroso, bem preparado e digno de fazer parte da sua celebração.</p>
+</div>
+<div class="feature-grid">
+<div class="feature"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hourglass" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div><h3>Fermentação superior a 4 horas</h3><p>Respeitamos o tempo de preparo da massa para oferecer um resultado mais especial.</p></div>
+<div class="feature"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><h3>Ingredientes de boa procedência</h3><p>Selecionamos ingredientes com atenção à qualidade para tornar cada mordida ainda melhor.</p></div>
+<div class="feature"><div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></div><h3>Carinho em cada unidade</h3><p>Preparado com cuidado na cozinha de nossa casa, sempre com muita atenção à higiene.</p></div>
+</div>
+<div class="feature-comparison-link"><a class="btn" href="#ingredientes">Conheça nossos ingredientes</a></div></section>
+<section aria-labelledby="comparison-title" class="section comparison" id="ingredientes">
+<div class="section-title">
+<span class="eyebrow">O nosso diferencial</span>
+<h2 id="comparison-title">Mais do que sabor, cuidado com aquilo que você consome.</h2>
+<div aria-hidden="true" class="divider"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg></div>
+</div>
+<div class="comparison-intro">
+<p>Você já parou para pensar nos ingredientes presentes nos alimentos que fazem parte da sua mesa? Enquanto o exemplo industrializado abaixo apresenta uma lista que inclui conservadores e emulsificantes, a Fratelli Bonfadini valoriza a simplicidade de uma receita artesanal.</p>
+<p>Selecionamos cuidadosamente nossos ingredientes e respeitamos um processo de fermentação superior a quatro horas. Acreditamos que conhecer a composição dos alimentos ajuda a fazer escolhas mais conscientes, sem abrir mão do sabor e da tradição.</p>
+</div>
+<div class="comparison-grid">
+<article class="ingredient-card">
+<div class="ingredient-head"><small>Exemplo de rótulo industrializado</small><h3>Chocotone industrializado</h3></div>
+<div class="ingredient-body"><ul class="ingredient-list"><li>Farinha de trigo enriquecida com ferro e ácido fólico</li><li>Gotas de chocolate ao leite</li><li>Gordura vegetal</li><li>Açúcar</li><li>Ovo integral</li><li>Gema de ovo</li><li>Glucose</li><li>Manteiga</li><li>Sal</li><li>Extrato de malte</li><li>Manteiga de cacau</li><li>Emulsificante: mono e diglicerídeos de ácidos graxos</li><li>Conservador: propionato de cálcio</li><li>Conservador: ácido sórbico</li><li>Aromatizantes</li></ul></div>
+</article>
+<article class="ingredient-card artisanal">
+<div class="ingredient-head"><small>Nossa receita artesanal</small><h3>Nosso chocotone</h3></div>
+<div class="ingredient-body"><ul class="ingredient-list"><li>Farinha</li><li>Açúcar</li><li>Manteiga</li><li>Chocolate</li><li>Água</li><li>Gema de ovo</li><li>Mel</li><li>Leite em pó</li><li>Fermento</li><li>Essência de panetone</li></ul>
+<p class="ingredient-detail">Ingredientes da receita do nosso chocotone. A composição dos demais sabores varia conforme o produto.</p>
+<div class="artisan-highlight"><strong>Fermentação superior a 4 horas</strong><p>Produção artesanal e familiar, com tempo e dedicação em cada etapa.</p></div>
+</div>
+</article>
+</div>
+<p class="comparison-note">Comparação baseada na lista de ingredientes de um chocotone industrializado e na receita do nosso chocotone artesanal. A composição completa varia conforme o sabor e os ingredientes utilizados, incluindo os componentes da essência e dos recheios. Esta comparação não representa uma avaliação nutricional ou de benefícios à saúde.</p>
+<p class="comparison-closing"><span class="eyebrow">Fratelli Bonfadini</span>Porque a qualidade daquilo que você consome também merece atenção.</p>
+</section>
 
-  <header>
-    <nav>
-      <a href="#produto">Nosso chocotone</a>
-      <a href="#diferenciais">Diferenciais</a>
-      <a href="#historia">Nossa história</a>
-      <a href="#encomendas">Encomendar</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">Um sabor especial para o seu Natal</span>
-        <h1>Seu Natal merece um chocotone artesanal cheio de carinho.</h1>
-        <p>Preparado com longa fermentação, ingredientes de excelente procedência e todo o cuidado com a higiene, para tornar esse momento ainda mais gostoso e especial.</p>
-        <div class="hero-badges">
-          <span class="badge">🎄 tradição natalina</span>
-          <span class="badge">🍫 sabor artesanal</span>
-          <span class="badge">🚚 entrega em casa</span>
-        </div>
-        <div class="actions">
-          <a class="btn" href="#produto">Ver produto</a>
-          <a class="btn secondary" href="#encomendas">Fazer encomenda</a>
-        </div>
-        <div class="mini-note">Perfeito para a ceia, para compartilhar com a família ou para presentear alguém especial.</div>
-      </div>
-      <div class="hero-photo">
-        <div class="floating-card card-a">🎁 Ótima opção para presentear</div>
-        <div class="photo-frame">
-          <img src="foto-principal.jpg" alt="Foto principal do chocotone artesanal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="photo-hint">ADICIONE SUA FOTO PRINCIPAL AQUI<br><br>Use o nome <b>foto-principal.jpg</b> na mesma pasta do site.</div>
-        </div>
-        <div class="floating-card card-b">✨ Cerca de 250 g</div>
-      </div>
-    </section>
-
-    <section class="ornament-strip" aria-label="Destaques do produto">
-      <div class="ornament-box"><span class="icon">🎄</span><strong>Clássico do Natal</strong><span>O chocotone que não pode faltar nas celebrações em família.</span></div>
-      <div class="ornament-box"><span class="icon">⏳</span><strong>Longa fermentação</strong><span>Processo superior a quatro horas para uma massa mais especial.</span></div>
-      <div class="ornament-box"><span class="icon">🧼</span><strong>Feito com cuidado</strong><span>Preparado com atenção à higiene em todas as etapas.</span></div>
-      <div class="ornament-box"><span class="icon">🚪</span><strong>Entrega em casa</strong><span>Você encomenda e recebe diretamente na sua residência.</span></div>
-    </section>
-
-    <section class="section" id="produto">
-      <div class="section-title">
-        <span class="eyebrow">Nosso produto</span>
-        <h2>Um chocotone feito para deixar o seu Natal mais marcante</h2>
-        <div class="divider">🎄 ✦ 🎁 ✦ 🎄</div>
-        <p>Um único produto, feito com cuidado e pensado para levar sabor, aconchego e espírito natalino à sua mesa.</p>
-      </div>
-      <div class="product-grid">
-        <article class="product-card">
-          <div class="product-image">
-            <img src="chocotone-1.jpg" alt="Chocotone artesanal" onerror="this.style.display='none';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.innerHTML='<span style=&quot;color:#74685b;font:14px Arial,sans-serif;text-align:center;padding:25px&quot;>ADICIONE A FOTO DO SEU CHOCOTONE<br><br>Use o nome <b>chocotone-1.jpg</b></span>'">
-          </div>
-          <div class="product-info">
-            <h3>Chocotone artesanal</h3>
-            <p>Nosso chocotone artesanal é preparado com muito carinho, valorizando a qualidade dos ingredientes e o cuidado em cada etapa da produção.</p>
-            <div class="price-box"><small>Preço</small><div class="price">R$ 24,90</div></div>
-            <div class="small">Peso: cerca de 250 g</div>
-            <p style="margin-top:18px"><a class="btn" href="#encomendas">Encomendar agora</a></p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section features" id="diferenciais">
-      <div class="section-title">
-        <span class="eyebrow" style="color:#f2c0c0">Nosso cuidado</span>
-        <h2>Pequenos detalhes que fazem a diferença</h2>
-        <div class="divider">✨ ✦ 🎄 ✦ ✨</div>
-        <p>Nosso objetivo é entregar um produto saboroso, bem preparado e digno de fazer parte da sua celebração.</p>
-      </div>
-      <div class="feature-grid">
-        <div class="feature"><div class="symbol">⏳</div><h3>Fermentação superior a 4 horas</h3><p>Respeitamos o tempo de preparo da massa para oferecer um resultado mais especial.</p></div>
-        <div class="feature"><div class="symbol">🌿</div><h3>Ingredientes de boa procedência</h3><p>Selecionamos ingredientes com atenção à qualidade para tornar cada mordida ainda melhor.</p></div>
-        <div class="feature"><div class="symbol">❤️</div><h3>Carinho em cada unidade</h3><p>Preparado com cuidado na cozinha de nossa casa, sempre com muita atenção à higiene.</p></div>
-      </div>
-    </section>
-
-    <section class="section" id="historia">
-      <div class="story-wrap">
-        <div class="story">
-          <div class="story-photo">
-            <img src="foto-producao.jpg" alt="Os dois irmãos participando de uma atividade de culinária na infância" onerror="this.style.display='none';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.innerHTML='<span style=&quot;color:#74685b;font:14px Arial,sans-serif;text-align:center;padding:25px&quot;>ADICIONE UMA FOTO DA PRODUÇÃO OU DE VOCÊS<br><br>Use o nome <b>foto-producao.jpg</b></span>'">
-          </div>
-          <div>
-            <span class="eyebrow">Nossa história</span>
-            <h2>De nossa cozinha para a sua mesa de Natal</h2>
-            <p>Somos dois irmãos e estamos trazendo uma proposta especial para este Natal: um chocotone artesanal preparado com carinho, atenção e dedicação em cada etapa.</p>
-            <p>A ideia é simples: levar para você um clássico natalino feito com cuidado, que possa estar presente nos momentos em família e também ser uma opção especial para presentear alguém querido.</p>
-            <div class="story-points">
-              <div class="story-point">🎁 Ideal para presentear</div>
-              <div class="story-point">🍽️ Perfeito para a ceia</div>
-              <div class="story-point">🏠 Feito com cuidado em casa</div>
-              <div class="story-point">🚚 Entrega na sua residência</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section delivery" id="encomendas">
-      <div class="delivery-panel">
-        <span class="eyebrow">Garanta o seu para este Natal</span>
-        <h2>Faça sua encomenda pelo WhatsApp</h2>
-        <div class="divider">🎄 ✦ 📦 ✦ 🎄</div>
-        <p>Será um prazer fazer parte do seu Natal. Clique no botão abaixo para falar diretamente conosco, conhecer melhor o produto e fazer sua encomenda.</p>
-        <div class="contact-row">
-          <div class="contact-pill">📞 WhatsApp: (21) 99161-1415</div>
-          <div class="contact-pill">🚚 Entrega diretamente na residência</div>
-          <div class="contact-pill">⚖️ Peso aproximado: 250 g</div>
-        </div>
-        <a class="btn" id="whatsappButton" href="#" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>Feito com carinho para deixar o seu Natal ainda mais especial.<br>WhatsApp: (21) 99161-1415</p>
-  </footer>
-
-  <script>
+<section class="section" id="historia">
+<div class="story-wrap">
+<div class="story">
+<div class="story-photo">
+<img alt="Os dois irmãos participando de uma atividade de culinária na infância" onerror="this.style.display='none';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.innerHTML='&lt;span style=&quot;color:#74685b;font:14px Arial,sans-serif;text-align:center;padding:25px&quot;&gt;ADICIONE UMA FOTO DA PRODUÇÃO OU DE VOCÊS&lt;br&gt;&lt;br&gt;Use o nome &lt;b&gt;foto-producao.jpg&lt;/b&gt;&lt;/span&gt;'" src="foto-producao.jpg"/>
+<span class="story-label"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Feito com carinho</span>
+</div>
+<div>
+<span class="eyebrow">Nossa história</span>
+<h2>De nossa cozinha para a sua mesa de Natal</h2>
+<p>Somos dois irmãos e estamos trazendo uma proposta especial para este Natal: panetones e chocotones artesanais preparados com carinho, atenção e dedicação em cada etapa.</p>
+<p>A ideia é simples: levar para você clássicos natalinos feitos com cuidado, que possa estar presente nos momentos em família e também ser uma opção especial para presentear alguém querido.</p>
+<div class="story-points">
+<div class="story-point"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Ideal para presentear</div>
+<div class="story-point"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-utensils" aria-hidden="true" focusable="false"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 2v20"/><path d="M21 2c-3.3 0-6 2.7-6 6v5h6"/></svg> Perfeito para a ceia</div>
+<div class="story-point"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg> Feito com cuidado em casa</div>
+<div class="story-point"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Entrega na sua residência</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section delivery" id="encomendas">
+<div class="delivery-panel">
+<span class="eyebrow">Garanta o seu para este Natal</span>
+<h2>Faça sua encomenda pelo WhatsApp</h2>
+<div class="divider"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true" focusable="false"><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.5 9 5.14"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg></div>
+<p>Será um prazer fazer parte do seu Natal. Clique no botão abaixo para falar diretamente conosco, conhecer melhor o produto e fazer sua encomenda.</p>
+<div class="contact-row">
+<div class="contact-pill"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92Z"/></svg> WhatsApp: (21) 99161-1415</div>
+<div class="contact-pill"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Entrega diretamente na residência</div>
+</div>
+<a class="btn" href="https://wa.me/5521991611415?text=Ol%C3%A1%21%20Eu%20gostaria%20de%20fazer%20uma%20encomenda." id="whatsappButton" rel="noopener" target="_blank">Encomendar pelo WhatsApp</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="footer-icons" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22z"/></svg> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine" aria-hidden="true" focusable="false"><path d="m17 14 3 3H4l3-3"/><path d="m14 10 3 4H7l3-4"/><path d="M12 3 7 10h10L12 3Z"/><path d="M12 17v4"/></svg></div>
+<p><strong>Fratelli Bonfadini</strong> · Qualidade, tradição e sabor<br/>Feito com carinho para deixar o seu Natal ainda mais especial.<br/>WhatsApp: (21) 99161-1415</p>
+</footer>
+<script>
     const numeroWhatsApp = "5521991611415";
-    const mensagem = "Olá! Gostaria de encomendar o chocotone artesanal de R$ 24,90.";
+    const mensagem = "Olá! Eu gostaria de fazer uma encomenda.";
     const link = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(mensagem);
     document.getElementById("whatsappButton").href = link;
-  </script>
+    
+</script>
 </body>
 </html>
